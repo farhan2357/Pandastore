@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>CampusMate — Class Dashboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+    :root{--bg:#080c16;--panel:#101727;--panel2:#141e31;--line:#26334b;--text:#eef3ff;--muted:#91a0ba;--cyan:#4de1e8;--violet:#9b8cff;--green:#4adea6;--yellow:#ffd166;--red:#ff6b83;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#1c2850 0,transparent 40%),radial-gradient(ellipse at 0% 50%,#10243b 0,transparent 30%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+    aside{border-right:1px solid var(--line);padding:26px 18px;background:#0a1020d9;backdrop-filter:blur(18px);position:sticky;top:0;height:100vh}
+    .brand{display:flex;align-items:center;gap:12px;padding:0 10px 30px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07101d;font-weight:900;font-family:'Space Grotesk';box-shadow:0 0 25px #4de1e844}.brand strong{font:700 20px 'Space Grotesk';letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+    .nav-label{font-size:10px;color:#667590;text-transform:uppercase;letter-spacing:1.7px;padding:12px 12px 8px}.nav{display:grid;gap:6px}.nav button{border:0;color:#aebbd0;background:transparent;text-align:left;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button .ico{width:22px;text-align:center;font-size:16px}.nav button.active,.nav button:hover{background:linear-gradient(90deg,#263a59,#18243a);color:white;box-shadow:inset 2px 0 var(--cyan)}.side-note{position:absolute;bottom:22px;left:18px;right:18px;background:linear-gradient(135deg,#142b3c,#1d2140);border:1px solid #31435d;border-radius:15px;padding:14px}.side-note b{font-size:12px}.side-note p{font-size:11px;color:var(--muted);line-height:1.5;margin:7px 0 0}
+    main{padding:28px clamp(18px,4vw,48px) 50px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:11px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700}.topbar h1{font:700 clamp(24px,3vw,34px) 'Space Grotesk';margin:6px 0 0;letter-spacing:-1px}.top-actions{display:flex;align-items:center;gap:10px}.date-pill,.user-pill{border:1px solid var(--line);background:#111a2a;padding:10px 13px;border-radius:12px;color:#c5d0e4;font-size:12px}.user-pill{display:flex;align-items:center;gap:9px}.avatar{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--violet),var(--cyan));display:grid;place-items:center;color:#09101b;font-weight:800}
+    .page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 26px;border:1px solid #2d4562;border-radius:22px;background:linear-gradient(110deg,#142a40 0%,#1b2040 65%,#252044 100%);position:relative;overflow:hidden;margin-bottom:22px}.welcome:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #75e8ee33;border-radius:50%;right:8%;top:-140px;box-shadow:0 0 0 30px #75e8ee08,0 0 0 60px #75e8ee06}.welcome h2{font:700 23px 'Space Grotesk';margin:7px 0}.welcome p{margin:0;color:#b4c5dc;font-size:13px}.welcome .welcome-icon{font-size:46px;z-index:1;filter:drop-shadow(0 0 15px #4de1e877)}
+    .grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:linear-gradient(145deg,#121c2d,#0e1625);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 10px 30px #0002}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;border-radius:11px;background:#25354d;display:grid;place-items:center;color:var(--cyan);font-size:17px}.stat-num{font:700 28px 'Space Grotesk';margin:12px 0 3px}.stat-foot{font-size:11px;color:var(--muted)}.accent{color:var(--cyan)}.two-col{grid-template-columns:1.35fr 1fr}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-head h3{font:600 17px 'Space Grotesk';margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.btn{border:1px solid #344763;background:#1a2940;color:#e8f2ff;padding:9px 13px;border-radius:10px;font-size:12px;font-weight:700}.btn:hover{border-color:var(--cyan);color:var(--cyan)}.btn.primary{background:linear-gradient(100deg,#4de1e8,#8f8cff);border:0;color:#07101b}.btn.danger{color:#ff8a9d;border-color:#643347;background:#2a1725}.btn.small{padding:7px 10px;font-size:11px}
+    .schedule-list,.task-list,.event-list{display:grid;gap:10px}.schedule-item{display:grid;grid-template-columns:78px 4px 1fr auto;align-items:center;gap:13px;padding:12px;background:#151f31;border:1px solid #24334b;border-radius:13px}.time{font:600 12px 'Space Grotesk';color:var(--cyan)}.schedule-bar{height:42px;border-radius:4px;background:linear-gradient(var(--cyan),var(--violet))}.schedule-item b{font-size:13px}.schedule-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#203b42;color:#79e5d2;white-space:nowrap}.tag.pending{background:#3d3422;color:var(--yellow)}.tag.done{background:#183b31;color:var(--green)}.tag.absent{background:#442433;color:#ff91a6}
+    .task-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #253149}.task-row:last-child{border:0}.task-row b{font-size:12px}.task-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #33435d;border-radius:13px}
+    .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.field{background:#0b1322;border:1px solid #2c3b54;color:var(--text);padding:10px 12px;border-radius:10px;outline:none;width:100%;font-size:12px}.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #4de1e81a}label{display:grid;gap:6px;color:#aab8ce;font-size:11px;font-weight:600}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .full{grid-column:1/-1}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #26334b;font-size:12px}th{color:#8495b2;font-size:10px;text-transform:uppercase;letter-spacing:1px}td{color:#dce6f7}td small{display:block;color:var(--muted);margin-top:4px}.status-select{max-width:130px;padding:7px 8px}
+    .calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.calendar-head h3{font:600 18px 'Space Grotesk';margin:0}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.cal-day-name{text-align:center;color:var(--muted);font-size:10px;padding:8px 0}.cal-cell{min-height:88px;background:#121c2d;border:1px solid #25334a;border-radius:11px;padding:8px;font-size:11px}.cal-cell.muted{opacity:.35}.cal-cell.today{border-color:var(--cyan);box-shadow:inset 0 0 0 1px #4de1e844}.cal-cell .day{font-weight:700}.cal-event{display:block;background:#253e58;color:#91eaf0;border-radius:5px;padding:4px;margin-top:6px;font-size:9px;overflow:hidden;text-overflow:ellipsis}
+    .notice{padding:12px 14px;border:1px solid #354660;border-radius:12px;background:#151f31;color:#b9c9df;font-size:12px;line-height:1.5;margin-bottom:14px}.notice strong{color:var(--cyan)}.modal-backdrop{display:none;position:fixed;inset:0;background:#02050bcc;backdrop-filter:blur(7px);z-index:10;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#111b2c;border:1px solid #3b4c68;border-radius:18px;padding:22px;box-shadow:0 25px 90px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h3{font:600 18px 'Space Grotesk';margin:0}.close{border:0;background:#26344b;color:#fff;border-radius:8px;width:30px;height:30px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;right:20px;bottom:20px;background:#1a3540;border:1px solid #4de1e8;color:#dffcff;padding:12px 16px;border-radius:12px;font-size:12px;z-index:20;display:none;box-shadow:0 10px 40px #0008}.toast.show{display:block;animation:fade .25s}@keyframes fade{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+    .mobile-menu{display:none}.muted-text{color:var(--muted)}.attendance-summary{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.progress{height:8px;background:#25334a;border-radius:20px;overflow:hidden;flex:1;min-width:100px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:20px}.reminder-box{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#172a3b;border:1px solid #2c5361;padding:14px;border-radius:13px}
+    @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
+    @media(max-width:720px){.app{display:block}aside{position:fixed;z-index:8;left:-270px;width:250px;transition:.25s;box-shadow:20px 0 50px #0008}aside.open{left:0}.mobile-menu{display:inline-flex}.topbar{align-items:flex-start}.top-actions{gap:6px}.date-pill{display:none}.user-pill{padding:7px}.welcome{padding:20px}.welcome-icon{display:none}.stats{gap:10px}.card{padding:14px}.stat-num{font-size:24px}main{padding:18px 14px 40px}.schedule-item{grid-template-columns:65px 4px 1fr}.schedule-item .tag{grid-column:3;justify-self:start}.cal-cell{min-height:68px;padding:5px}.cal-event{font-size:8px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div id="authGate" style="position:fixed;inset:0;z-index:9999;background:#080c16;display:grid;place-items:center;padding:20px">
+ <div style="width:min(430px,100%);background:#101727;border:1px solid #26334b;border-radius:20px;padding:24px;color:#eef3ff">
+  <div style="font-size:12px;letter-spacing:2px;color:#4de1e8">CAMPUSMATE ACCOUNT</div><h2>Selamat datang</h2>
+  <p style="color:#91a0ba;font-size:14px">Masuk atau daftar untuk mengakses ruang kelas bersama.</p>
+  <div style="display:grid;gap:10px;margin-top:18px">
+   <input id="authName" class="field" placeholder="Nama lengkap (untuk pendaftaran)">
+   <input id="authEmail" class="field" type="email" placeholder="Email">
+   <input id="authPassword" class="field" type="password" placeholder="Password (minimal 6 karakter)">
+   <button id="signInBtn" class="btn primary">Masuk</button><button id="signUpBtn" class="btn">Daftar sebagai mahasiswa</button>
+   <div id="authMessage" style="font-size:13px;color:#ffd166;min-height:20px"></div>
+  </div><p style="color:#91a0ba;font-size:12px">Akun baru otomatis menjadi mahasiswa. Admin ditetapkan Admin Utama.</p>
+ </div>
+</div>
+
+<div class="app">
+  <aside id="sidebar">
+    <div class="brand"><div class="logo">C</div><div><strong>CampusMate</strong><small>CLASS COMPANION</small></div></div>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+      <button data-page="schedule"><span class="ico">▦</span>Jadwal Kuliah</button>
+      <button data-page="attendance"><span class="ico">✓</span>Kehadiran</button>
+      <button data-page="tasks"><span class="ico">◷</span>Informasi Tugas</button>
+      <button data-page="calendar"><span class="ico">▣</span>Kalender Akademik</button>
+      <button data-page="reminders"><span class="ico">♧</span>Pengingat</button>
+    </nav>
+    <div class="nav-label" style="margin-top:22px">Pengaturan</div>
+    <nav class="nav"><button id="exportBtn"><span class="ico">⇩</span>Ekspor Data</button><button id="resetBtn"><span class="ico">↻</span>Reset Data Demo</button></nav>
+    <div class="side-note"><b>✦ Ruang kelas digital</b><p>Kelola jadwal, presensi, tugas, dan agenda kelas dalam satu tempat.</p></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div style="display:flex;align-items:flex-start;gap:12px"><button class="btn mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">STUDENT WORKSPACE / 2026</div><h1 id="pageTitle">Dashboard Kelas</h1></div></div>
+      <div class="top-actions"><div class="date-pill" id="todayDate"></div><div class="user-pill"><div class="avatar">K</div><span id="classLabel">Kelas 02 · Sistem</span></div><button class="btn small" id="logoutBtn">Keluar</button></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="welcome"><div><div class="eyebrow">CAMPUSMATE OVERVIEW</div><h2 id="greeting">Selamat datang 👋</h2><p>Semua aktivitas perkuliahan kelasmu, lebih teratur dalam satu dashboard.</p></div><div class="welcome-icon">✦</div></div>
+      <div class="grid stats">
+        <div class="card"><div class="stat-top">Kelas hari ini <span class="stat-icon">▦</span></div><div class="stat-num" id="statClasses">0</div><div class="stat-foot">Sesi perkuliahan terjadwal</div></div>
+        <div class="card"><div class="stat-top">Kehadiran <span class="stat-icon">✓</span></div><div class="stat-num" id="statAttendance">0%</div><div class="stat-foot">Dari sesi yang sudah diisi</div></div>
+        <div class="card"><div class="stat-top">Tugas aktif <span class="stat-icon">◷</span></div><div class="stat-num" id="statTasks">0</div><div class="stat-foot">Belum ditandai selesai</div></div>
+        <div class="card"><div class="stat-top">Agenda mendatang <span class="stat-icon">▣</span></div><div class="stat-num" id="statEvents">0</div><div class="stat-foot">Agenda akademik berikutnya</div></div>
+      </div>
+      <div class="grid two-col">
+        <div class="card"><div class="section-head"><div><h3>Jadwal Hari Ini</h3><p>Perkuliahan berdasarkan hari ini</p></div><button class="btn small" data-go="schedule">Lihat semua ↗</button></div><div class="schedule-list" id="todaySchedule"></div></div>
+        <div class="card"><div class="section-head"><div><h3>Tugas Terdekat</h3><p>Prioritaskan deadline berikutnya</p></div><button class="btn small" data-go="tasks">Semua tugas ↗</button></div><div class="task-list" id="upcomingTasks"></div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><div class="section-head"><div><h3>Ringkasan Kehadiran</h3><p>Persentase dari status presensi yang sudah dicatat</p></div><button class="btn small" data-go="attendance">Kelola presensi ↗</button></div><div class="attendance-summary"><strong id="attendanceText">Belum ada data</strong><div class="progress"><span id="attendanceBar" style="width:0%"></span></div><span class="muted-text" id="attendanceCount">0 sesi</span></div></div>
+    </section>
+
+    <section class="page" id="page-schedule">
+      <div class="notice"><strong>Tips:</strong> Jadwal awal merupakan data contoh. Ubah atau hapus sesuai jadwal resmi kelasmu.</div>
+      <div class="section-head"><div><h3>Jadwal Perkuliahan</h3><p>Atur mata kuliah, dosen, waktu, dan ruang kelas.</p></div><button class="btn primary" id="addSchedule">＋ Tambah jadwal</button></div>
+      <div class="toolbar"><select class="field" style="max-width:180px" id="dayFilter"><option value="Semua">Semua hari</option><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option></select></div>
+      <div class="card table-wrap"><table><thead><tr><th>Hari / Waktu</th><th>Mata kuliah</th><th>Dosen / Ruangan</th><th>Aksi</th></tr></thead><tbody id="scheduleTable"></tbody></table></div>
+    </section>
+
+    <section class="page" id="page-attendance">
+      <div class="grid stats">
+        <div class="card"><div class="stat-top">Hadir <span class="stat-icon">✓</span></div><div class="stat-num" id="presentCount">0</div><div class="stat-foot">Status kehadiran</div></div>
+        <div class="card"><div class="stat-top">Izin / Sakit <span class="stat-icon">＋</span></div><div class="stat-num" id="excusedCount">0</div><div class="stat-foot">Tidak hadir dengan keterangan</div></div>
+        <div class="card"><div class="stat-top">Alpa <span class="stat-icon">!</span></div><div class="stat-num" id="absentCount">0</div><div class="stat-foot">Tanpa keterangan</div></div>
+        <div class="card"><div class="stat-top">Persentase hadir <span class="stat-icon">％</span></div><div class="stat-num" id="attendancePercent">0%</div><div class="stat-foot">Hadir ÷ seluruh sesi tercatat</div></div>
+      </div>
+      <div class="section-head"><div><h3>Catatan Kehadiran</h3><p>Pilih status untuk setiap sesi kuliah yang sudah berlangsung.</p></div></div>
+      <div class="card table-wrap"><table><thead><tr><th>Tanggal</th><th>Mata kuliah</th><th>Status</th><th>Catatan</th></tr></thead><tbody id="attendanceTable"></tbody></table></div>
+      <p class="muted-text" style="font-size:11px;margin-top:12px">Catatan: presensi ini adalah pencatatan mandiri, bukan sistem absensi resmi kampus.</p>
+    </section>
+
+    <section class="page" id="page-tasks">
+      <div class="section-head"><div><h3>Daftar Tugas</h3><p>Catat deadline dan pantau progres tugas kelas.</p></div><button class="btn primary" id="addTask">＋ Tambah tugas</button></div>
+      <div class="toolbar"><select class="field" style="max-width:180px" id="taskFilter"><option value="Semua">Semua status</option><option value="Belum">Belum selesai</option><option value="Selesai">Selesai</option></select></div>
+      <div class="card table-wrap"><table><thead><tr><th>Tugas / Mata kuliah</th><th>Deadline</th><th>Prioritas</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="taskTable"></tbody></table></div>
+    </section>
+
+    <section class="page" id="page-calendar">
+      <div class="card">
+        <div class="calendar-head"><button class="btn" id="prevMonth">←</button><h3 id="monthLabel"></h3><button class="btn" id="nextMonth">→</button></div>
+        <div class="calendar" id="calendarGrid"></div>
+      </div>
+      <div class="section-head" style="margin-top:22px"><div><h3>Agenda Akademik</h3><p>UTS, UAS, libur, presentasi, dan kegiatan kelas.</p></div><button class="btn primary" id="addEvent">＋ Tambah agenda</button></div>
+      <div class="card"><div class="event-list" id="eventList"></div></div>
+    </section>
+
+    <section class="page" id="page-reminders">
+      <div class="section-head"><div><h3>Pengingat & Notifikasi</h3><p>Aktifkan pengingat agar tidak melewatkan jadwal atau deadline.</p></div></div>
+      <div class="reminder-box"><div><b>Notifikasi browser</b><div class="muted-text" style="font-size:11px;margin-top:5px">Izinkan notifikasi browser untuk menerima pengingat saat halaman terbuka.</div></div><button class="btn primary" id="enableNotifications">Aktifkan notifikasi</button></div>
+      <div class="card" style="margin-top:16px"><div class="section-head"><div><h3>Pengingat yang akan datang</h3><p>Jadwal dan tugas yang memiliki tanggal atau waktu mendatang.</p></div><button class="btn small" id="checkReminders">Periksa sekarang</button></div><div id="reminderList" class="event-list"></div></div>
+      <div class="notice" style="margin-top:16px"><strong>Perlu diketahui:</strong> Karena CampusMate menggunakan LocalStorage tanpa server, pengingat otomatis hanya berjalan ketika website sedang terbuka di browser. Notifikasi juga bergantung pada izin browser dan dukungan perangkat.</div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Tambah data</h3><button class="close" id="closeModal">×</button></div><form id="modalForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn" id="cancelModal">Batal</button><button class="btn primary" type="submit">Simpan</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='campusmate_class_v1';
+const weekdays=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const plusDays=n=>{let d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const demo={
+ className:'Kelas 02 · Sistem',
+ schedules:[
+  {id:1,day:'Senin',start:'08:00',end:'09:40',course:'Pendidikan Pancasila',lecturer:'Dosen Pengampu',room:'Ruang 201'},
+  {id:2,day:'Senin',start:'10:00',end:'11:40',course:'Pengantar Sistem Informasi',lecturer:'Dosen Pengampu',room:'Lab Komputer'},
+  {id:3,day:'Selasa',start:'09:00',end:'10:40',course:'Agama Islam',lecturer:'Dosen Pengampu',room:'Ruang 202'},
+  {id:4,day:'Rabu',start:'08:00',end:'09:40',course:'Algoritma dan Pemrograman',lecturer:'Dosen Pengampu',room:'Lab Komputer'},
+  {id:5,day:'Kamis',start:'13:00',end:'14:40',course:'Bahasa Indonesia',lecturer:'Dosen Pengampu',room:'Ruang 203'},
+  {id:6,day:'Jumat',start:'08:30',end:'10:10',course:'Matematika Diskrit',lecturer:'Dosen Pengampu',room:'Ruang 201'}
+ ],
+ attendance:[],
+ tasks:[
+  {id:11,title:'Ringkasan materi pertemuan 3',course:'Pendidikan Pancasila',due:plusDays(2),priority:'Tinggi',status:'Belum'},
+  {id:12,title:'Latihan algoritma dasar',course:'Algoritma dan Pemrograman',due:plusDays(4),priority:'Sedang',status:'Belum'},
+  {id:13,title:'Presentasi kelompok',course:'Pengantar Sistem Informasi',due:plusDays(8),priority:'Tinggi',status:'Belum'}
+ ],
+ events:[
+  {id:21,title:'Pengumpulan tugas kelompok',date:plusDays(8),type:'Deadline'},
+  {id:22,title:'Persiapan Ujian Tengah Semester',date:plusDays(18),type:'Akademik'}
+ ]
+};
+
+const SUPABASE_URL='https://tqtizzcygeivaqnivwmr.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_XF-goH9keFqomf-HMVPumg_evgdJmt6';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null,currentRole='student',backendReady=false;
+const isAdmin=()=>['admin','super_admin'].includes(currentRole);
+function authMsg(m){document.getElementById('authMessage').textContent=m}
+function dayName(n){return weekdays[Number(n)]||'Minggu'}
+function dayNumber(n){return Math.max(0,weekdays.indexOf(n))}
+function setAdminUI(){
+ document.querySelectorAll('#addSchedule,#addTask,#addEvent,#resetBtn').forEach(x=>{if(x)x.style.display=isAdmin()?'':'none'});
+ document.getElementById('classLabel').textContent=(currentUser?.email||'Pengguna')+' · '+(currentRole==='super_admin'?'Admin Utama':currentRole==='admin'?'Admin':'Mahasiswa');
+}
+async function loadRemoteData(){
+ const results=await Promise.all([
+  sb.from('schedules').select('*').order('day_of_week').order('start_time'),
+  sb.from('attendance').select('*').order('class_date',{ascending:false}),
+  sb.from('assignments').select('*').order('due_at'),
+  sb.from('academic_events').select('*').order('event_date')
+ ]);
+ for(const r of results)if(r.error)throw r.error;
+ const [s,a,t,e]=results;
+ data.schedules=(s.data||[]).map(x=>({id:x.id,day:dayName(x.day_of_week),start:String(x.start_time).slice(0,5),end:String(x.end_time).slice(0,5),course:x.subject,lecturer:x.lecturer||'',room:x.room||''}));
+ data.attendance=(a.data||[]).map(x=>({id:x.id,date:x.class_date,course:data.schedules.find(q=>q.id===x.schedule_id)?.course||'Mata kuliah',status:({present:'Hadir',sick:'Sakit',excused:'Izin',absent:'Alpa'})[x.status]||x.status,note:x.note||'',schedule_id:x.schedule_id,student_id:x.student_id}));
+ data.tasks=(t.data||[]).map(x=>({id:x.id,title:x.title,course:x.subject||'',due:x.due_at?x.due_at.slice(0,10):todayISO(),priority:x.priority||'Sedang',status:x.status||'Belum',description:x.description||''}));
+ data.events=(e.data||[]).map(x=>({id:x.id,title:x.title,date:x.event_date,type:x.event_type||'Akademik'}));
+ renderAll();setAdminUI();
+}
+async function syncRow(table,row){const {error}=await sb.from(table).upsert(row);if(error){toast('Gagal menyimpan: '+error.message);console.error(error)}}
+async function syncItem(kind,x){
+ if(kind==='schedules')return syncRow('schedules',{id:x.id,subject:x.course,lecturer:x.lecturer,day_of_week:dayNumber(x.day),start_time:x.start,end_time:x.end,room:x.room});
+ if(kind==='tasks')return syncRow('assignments',{id:x.id,title:x.title,subject:x.course,due_at:x.due+'T23:59:00+07:00',priority:x.priority,status:x.status,description:x.description||'',created_by:currentUser.id});
+ if(kind==='events')return syncRow('academic_events',{id:x.id,title:x.title,event_date:x.date,event_type:x.type,created_by:currentUser.id});
+}
+async function startCampusMate(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){document.getElementById('authGate').style.display='grid';return}
+ currentUser=session.user;
+ const {data:p,error}=await sb.from('profiles').select('role,full_name').eq('id',currentUser.id).single();
+ if(error){authMsg('Profil belum tersedia: '+error.message);return}
+ currentRole=p.role||'student';document.getElementById('authGate').style.display='none';backendReady=true;
+ try{await loadRemoteData()}catch(err){toast('Gagal memuat data: '+err.message);console.error(err)}
+}
+document.getElementById('signInBtn').onclick=async()=>{
+ const {error}=await sb.auth.signInWithPassword({email:document.getElementById('authEmail').value.trim(),password:document.getElementById('authPassword').value});
+ if(error)authMsg(error.message);else{authMsg('Berhasil masuk.');await startCampusMate()}
+};
+document.getElementById('signUpBtn').onclick=async()=>{
+ const name=document.getElementById('authName').value.trim(),email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
+ if(!name||!email||password.length<6){authMsg('Isi nama, email, dan password minimal 6 karakter.');return}
+ const {data:d,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});
+ if(error)authMsg(error.message);else if(d.session){authMsg('Pendaftaran berhasil.');await startCampusMate()}else authMsg('Pendaftaran berhasil. Periksa email untuk konfirmasi, lalu masuk.');
+};
+document.getElementById('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+let data=loadData(), calendarDate=new Date(), modalMode=null, editingId=null;
+function loadData(){try{const saved=localStorage.getItem(KEY);return saved?JSON.parse(saved):structuredClone(demo)}catch(e){return JSON.parse(JSON.stringify(demo))}}
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));renderAll();
+ if(backendReady&&isAdmin()){
+  data.schedules.forEach(x=>syncItem('schedules',x));
+  data.tasks.forEach(x=>syncItem('tasks',x));
+  data.events.forEach(x=>syncItem('events',x));
+ }
+ if(backendReady){
+  data.attendance.filter(x=>!x.student_id||x.student_id===currentUser.id).forEach(async x=>{
+   const sch=data.schedules.find(q=>q.course===x.course);
+   if(!sch)return;
+   const st=({'Hadir':'present','Sakit':'sick','Izin':'excused','Alpa':'absent'})[x.status]||'present';
+   const {error}=await sb.from('attendance').upsert({student_id:currentUser.id,schedule_id:x.schedule_id||sch.id,class_date:x.date,status:st,note:x.note||null},{onConflict:'student_id,schedule_id,class_date'});
+   if(error)toast('Kehadiran gagal disimpan: '+error.message);
+  });
+ }
+}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+function fmtDate(s){if(!s)return '-';return new Date(s+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}
+function dayToday(){return weekdays[new Date().getDay()]}
+function attendanceStats(){const a=data.attendance;const p=a.filter(x=>x.status==='Hadir').length;const ex=a.filter(x=>['Izin','Sakit'].includes(x.status)).length;const ab=a.filter(x=>x.status==='Alpa').length;return {p,ex,ab,total:a.length,percent:a.length?Math.round(p/a.length*100):0}}
+function renderDashboard(){
+ const today=dayToday(),s=data.schedules.filter(x=>x.day===today).sort((a,b)=>a.start.localeCompare(b.start));
+ document.getElementById('statClasses').textContent=s.length;
+ const st=attendanceStats();document.getElementById('statAttendance').textContent=st.percent+'%';
+ document.getElementById('statTasks').textContent=data.tasks.filter(x=>x.status!=='Selesai').length;
+ document.getElementById('statEvents').textContent=data.events.filter(x=>x.date>=todayISO()).length;
+ document.getElementById('todaySchedule').innerHTML=s.length?s.map(x=>`<div class="schedule-item"><div class="time">${esc(x.start)}<small>${esc(x.end)}</small></div><div class="schedule-bar"></div><div><b>${esc(x.course)}</b><small>${esc(x.lecturer)} · ${esc(x.room)}</small></div><span class="tag">Kelas</span></div>`).join(''):'<div class="empty">Tidak ada jadwal kuliah hari ini 🎉</div>';
+ const tasks=data.tasks.filter(x=>x.status!=='Selesai').sort((a,b)=>a.due.localeCompare(b.due)).slice(0,4);
+ document.getElementById('upcomingTasks').innerHTML=tasks.length?tasks.map(x=>`<div class="task-row"><div><b>${esc(x.title)}</b><small>${esc(x.course)} · ${fmtDate(x.due)}</small></div><span class="tag ${x.priority==='Tinggi'?'pending':''}">${esc(x.priority)}</span></div>`).join(''):'<div class="empty">Semua tugas sudah selesai.</div>';
+ document.getElementById('attendanceText').textContent=st.percent+'% kehadiran';document.getElementById('attendanceBar').style.width=st.percent+'%';document.getElementById('attendanceCount').textContent=st.total+' sesi tercatat';
+}
+function renderSchedule(){const filter=document.getElementById('dayFilter').value;let arr=data.schedules.filter(x=>filter==='Semua'||x.day===filter).sort((a,b)=>weekdays.indexOf(a.day)-weekdays.indexOf(b.day)||a.start.localeCompare(b.start));document.getElementById('scheduleTable').innerHTML=arr.length?arr.map(x=>`<tr><td><b>${esc(x.day)}</b><small>${esc(x.start)}–${esc(x.end)}</small></td><td>${esc(x.course)}</td><td>${esc(x.lecturer)}<small>${esc(x.room)}</small></td><td><button class="btn small" onclick="editSchedule(${x.id})">Edit</button> <button class="btn small danger" onclick="deleteItem('schedules',${x.id})">Hapus</button></td></tr>`).join(''):'<tr><td colspan="4" class="muted-text">Belum ada jadwal.</td></tr>'}
+function renderAttendance(){const st=attendanceStats();document.getElementById('presentCount').textContent=st.p;document.getElementById('excusedCount').textContent=st.ex;document.getElementById('absentCount').textContent=st.ab;document.getElementById('attendancePercent').textContent=st.percent+'%';document.getElementById('attendanceTable').innerHTML=data.attendance.length?data.attendance.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${esc(x.course)}</td><td><select class="field status-select" onchange="changeAttendance(${x.id},this.value)">${['Hadir','Izin','Sakit','Alpa'].map(v=>`<option ${x.status===v?'selected':''}>${v}</option>`).join('')}</select></td><td>${esc(x.note||'-')}</td></tr>`).join(''):'<tr><td colspan="4" class="muted-text">Belum ada catatan presensi. Tambahkan melalui tombol di bawah.</td></tr>'}
+function renderTasks(){let f=document.getElementById('taskFilter').value;let arr=data.tasks.filter(x=>f==='Semua'||x.status===f).sort((a,b)=>a.due.localeCompare(b.due));document.getElementById('taskTable').innerHTML=arr.length?arr.map(x=>`<tr><td><b>${esc(x.title)}</b><small>${esc(x.course)}</small></td><td>${fmtDate(x.due)}</td><td><span class="tag ${x.priority==='Tinggi'?'pending':''}">${esc(x.priority)}</span></td><td><select class="field status-select" onchange="changeTask(${x.id},this.value)"><option ${x.status==='Belum'?'selected':''}>Belum</option><option ${x.status==='Selesai'?'selected':''}>Selesai</option></select></td><td><button class="btn small" onclick="editTask(${x.id})">Edit</button> <button class="btn small danger" onclick="deleteItem('tasks',${x.id})">Hapus</button></td></tr>`).join(''):'<tr><td colspan="5" class="muted-text">Tidak ada tugas.</td></tr>';if(!isAdmin())document.querySelectorAll('#taskTable select').forEach(x=>x.disabled=true)}
+function renderCalendar(){const y=calendarDate.getFullYear(),m=calendarDate.getMonth();document.getElementById('monthLabel').textContent=new Date(y,m,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'});const grid=document.getElementById('calendarGrid');let out=['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(x=>`<div class="cal-day-name">${x}</div>`).join('');const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();for(let i=0;i<42;i++){let n=i-first+1,dt,muted=false;if(n<1){dt=new Date(y,m-1,prevDays+n);muted=true}else if(n>days){dt=new Date(y,m+1,n-days);muted=true}else dt=new Date(y,m,n);const iso=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;let ev=data.events.filter(e=>e.date===iso);out+=`<div class="cal-cell ${muted?'muted':''} ${iso===todayISO()?'today':''}"><span class="day">${dt.getDate()}</span>${ev.map(e=>`<span class="cal-event">${esc(e.title)}</span>`).join('')}</div>`}grid.innerHTML=out;document.getElementById('eventList').innerHTML=data.events.length?data.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<div class="task-row"><div><b>${esc(e.title)}</b><small>${fmtDate(e.date)} · ${esc(e.type)}</small></div><button class="btn small danger" onclick="deleteItem('events',${e.id})">Hapus</button></div>`).join(''):'<div class="empty">Belum ada agenda akademik.</div>'}
+function renderReminders(){let items=[];data.tasks.filter(t=>t.status!=='Selesai'&&t.due>=todayISO()).forEach(t=>items.push({date:t.due,title:t.title,sub:'Deadline tugas · '+t.course}));data.events.filter(e=>e.date>=todayISO()).forEach(e=>items.push({date:e.date,title:e.title,sub:'Agenda · '+e.type}));items.sort((a,b)=>a.date.localeCompare(b.date));document.getElementById('reminderList').innerHTML=items.length?items.map(x=>`<div class="task-row"><div><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></div><span class="tag pending">${fmtDate(x.date)}</span></div>`).join(''):'<div class="empty">Belum ada pengingat mendatang.</div>'}
+function renderAll(){renderDashboard();renderSchedule();renderAttendance();renderTasks();renderCalendar();renderReminders()}
+const titles={dashboard:'Dashboard Kelas',schedule:'Jadwal Kuliah',attendance:'Status Kehadiran',tasks:'Informasi Tugas',calendar:'Kalender Akademik',reminders:'Pengingat & Notifikasi'};
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('.nav button[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('pageTitle').textContent=titles[page];document.getElementById('sidebar').classList.remove('open')}
+document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+function openModal(title,fields,mode,id=null){modalMode=mode;editingId=id;document.getElementById('modalTitle').textContent=title;document.getElementById('modalFields').innerHTML=fields;document.getElementById('modalBackdrop').classList.add('show')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show');document.getElementById('modalForm').reset()}
+document.getElementById('closeModal').onclick=closeModal;document.getElementById('cancelModal').onclick=closeModal;document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+const field=(label,name,type='text',value='',opts='')=>`<label>${label}<input class="field" name="${name}" type="${type}" value="${esc(value)}" ${opts} required></label>`;
+const selectField=(label,name,options,value='')=>`<label>${label}<select class="field" name="${name}">${options.map(v=>`<option ${v===value?'selected':''}>${v}</option>`).join('')}</select></label>`;
+function addSchedule(){if(!isAdmin())return toast('Hanya admin yang dapat mengubah jadwal');openModal('Tambah jadwal',field('Mata kuliah','course')+selectField('Hari','day',weekdays.slice(1))+field('Jam mulai','start','time')+field('Jam selesai','end','time')+field('Nama dosen','lecturer')+field('Ruangan','room'),'schedule')}
+function editSchedule(id){if(!isAdmin())return toast('Akses admin diperlukan');let x=data.schedules.find(x=>x.id===id);openModal('Edit jadwal',field('Mata kuliah','course','text',x.course)+selectField('Hari','day',weekdays.slice(1),x.day)+field('Jam mulai','start','time',x.start)+field('Jam selesai','end','time',x.end)+field('Nama dosen','lecturer','text',x.lecturer)+field('Ruangan','room','text',x.room),'schedule',id)}
+document.getElementById('addSchedule').onclick=addSchedule;window.editSchedule=editSchedule;
+function addTask(){if(!isAdmin())return toast('Hanya admin yang dapat mengelola tugas');openModal('Tambah tugas',field('Nama tugas','title')+field('Mata kuliah','course')+field('Deadline','due','date',todayISO())+selectField('Prioritas','priority',['Tinggi','Sedang','Rendah'],'Sedang'),'task')}
+function editTask(id){if(!isAdmin())return toast('Akses admin diperlukan');let x=data.tasks.find(x=>x.id===id);openModal('Edit tugas',field('Nama tugas','title','text',x.title)+field('Mata kuliah','course','text',x.course)+field('Deadline','due','date',x.due)+selectField('Prioritas','priority',['Tinggi','Sedang','Rendah'],x.priority),'task',id)}
+document.getElementById('addTask').onclick=addTask;window.editTask=editTask;
+document.getElementById('addEvent').onclick=()=>{if(!isAdmin())return toast('Akses admin diperlukan');openModal('Tambah agenda',field('Nama agenda','title')+field('Tanggal','date','date',todayISO())+selectField('Jenis agenda','type',['Akademik','UTS','UAS','Deadline','Libur','Kegiatan kelas']),'event')};
+document.getElementById('modalForm').addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target).entries());if(modalMode==='schedule'){if(v.end<=v.start){toast('Jam selesai harus setelah jam mulai.');return}if(editingId){Object.assign(data.schedules.find(x=>x.id===editingId),v)}else data.schedules.push({id:Date.now(),...v})}if(modalMode==='task'){if(editingId)Object.assign(data.tasks.find(x=>x.id===editingId),v);else data.tasks.push({id:Date.now(),...v,status:'Belum'})}if(modalMode==='event')data.events.push({id:crypto.randomUUID(),...v});save();closeModal();toast('Data berhasil disimpan')});
+async function deleteItem(key,id){
+ if(!isAdmin())return toast('Akses admin diperlukan');
+ if(!confirm('Yakin ingin menghapus data ini?'))return;
+ if(backendReady){
+  const table=({schedules:'schedules',tasks:'assignments',events:'academic_events'})[key];
+  if(table){const {error}=await sb.from(table).delete().eq('id',id);if(error)return toast('Gagal menghapus: '+error.message)}
+ }
+ data[key]=data[key].filter(x=>x.id!==id);save();toast('Data dihapus')
+}window.deleteItem=deleteItem;
+function changeTask(id,status){data.tasks.find(x=>x.id===id).status=status;save();toast('Status tugas diperbarui')}window.changeTask=changeTask;
+function changeAttendance(id,status){data.attendance.find(x=>x.id===id).status=status;save();toast('Status kehadiran diperbarui')}window.changeAttendance=changeAttendance;
+document.getElementById('attendanceTable').addEventListener('dblclick',()=>{});
+const addAttendanceButton=document.createElement('button');addAttendanceButton.className='btn primary';addAttendanceButton.textContent='＋ Catat kehadiran';addAttendanceButton.style.marginTop='14px';addAttendanceButton.onclick=()=>{const opts=data.schedules.map(x=>x.course);if(!opts.length){toast('Tambahkan jadwal kuliah terlebih dahulu.');return}openModal('Catat kehadiran',field('Tanggal','date','date',todayISO())+selectField('Mata kuliah','course',opts)+selectField('Status','status',['Hadir','Izin','Sakit','Alpa'],'Hadir')+`<label class="full">Catatan (opsional)<input class="field" name="note" placeholder="Contoh: izin keperluan keluarga"></label>`,'attendance')};document.querySelector('#page-attendance .section-head').appendChild(addAttendanceButton);
+const originalSubmit=document.getElementById('modalForm').onsubmit;document.getElementById('modalForm').addEventListener('submit',e=>{if(modalMode==='attendance'){e.preventDefault();const v=Object.fromEntries(new FormData(e.target).entries());data.attendance.push({id:Date.now(),...v});save();closeModal();toast('Kehadiran dicatat')}});
+document.getElementById('dayFilter').onchange=renderSchedule;document.getElementById('taskFilter').onchange=renderTasks;
+document.getElementById('prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};document.getElementById('nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};
+document.getElementById('enableNotifications').onclick=async()=>{if(!('Notification'in window)){toast('Browser ini tidak mendukung notifikasi.');return}let p=await Notification.requestPermission();toast(p==='granted'?'Notifikasi berhasil diaktifkan.':'Izin notifikasi belum diberikan.')};
+function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted'){toast('Aktifkan izin notifikasi terlebih dahulu.');return}const today=todayISO();let due=[...data.tasks.filter(t=>t.status!=='Selesai'&&t.due===today).map(t=>'Deadline hari ini: '+t.title),...data.events.filter(e=>e.date===today).map(e=>'Agenda hari ini: '+e.title)];if(due.length){due.forEach(x=>new Notification('CampusMate',{body:x}));toast(due.length+' pengingat hari ini dikirim.')}else toast('Tidak ada deadline atau agenda hari ini.')}
+document.getElementById('checkReminders').onclick=checkReminders;
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='campusmate-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup data diunduh')};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Reset semua data ke contoh awal? Data yang sekarang akan hilang.')){data=JSON.parse(JSON.stringify(demo));save();toast('Data demo dipulihkan')}};
+document.getElementById('todayDate').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const hr=new Date().getHours();document.getElementById('greeting').textContent=(hr<11?'Selamat pagi':hr<15?'Selamat siang':hr<18?'Selamat sore':'Selamat malam')+' 👋';
+document.getElementById('classLabel').textContent=data.className||'Kelas';renderAll();startCampusMate();
+setInterval(()=>{if('Notification'in window&&Notification.permission==='granted'){const now=new Date();const hm=now.toTimeString().slice(0,5);data.schedules.filter(s=>s.day===dayToday()&&s.start===hm).forEach(s=>new Notification('Waktunya kuliah!',{body:s.course+' · '+s.room}))}},60000);
+</script>
+</body>
+</html>
